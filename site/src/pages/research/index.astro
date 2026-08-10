@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import NavBar from '../../components/NavBar.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
+import ShareButton from '../../components/ShareButton.astro';
 ---
 <Layout
   title="Research & Evidence"
@@ -17,6 +18,11 @@ import SiteFooter from '../../components/SiteFooter.astro';
       </h1>
       <p class="mt-6 max-w-3xl text-lg leading-relaxed text-chalk/75">
         Across 548 complete parking and unparking events, nose-in parking averaged <strong class="text-chalk">36.2 seconds</strong> across entry and exit. Reverse-entry / nose-out parking averaged <strong class="text-chalk">46.2 seconds</strong>. In these recordings, the simpler lifecycle was also the faster one.
+      </p>
+      <p class="mt-4 max-w-3xl text-sm leading-relaxed text-chalk/60">
+        The setting is the Dragon Lake lot: a roughly 140 × 80 m surface lot of about 400 spaces, recorded from a
+        drone by UC Berkeley&rsquo;s MPC Lab. Stall geometry comes from the dataset&rsquo;s published parking map
+        (nine lettered areas, A&ndash;I).
       </p>
 
       <div class="mt-10 flex flex-wrap gap-4">
@@ -34,6 +40,10 @@ import SiteFooter from '../../components/SiteFooter.astro';
         >
           Reproduce on GitHub
         </a>
+        <ShareButton
+          text="Observed evidence: nose-in parking was 10 seconds faster, end to end, in one dataset. Face facts. Face forward. parkfaceforward.org"
+          label="Share evidence"
+        />
       </div>
 
       <figure class="mt-12 overflow-hidden rounded-sm border rule bg-forest">
@@ -136,8 +146,28 @@ import SiteFooter from '../../components/SiteFooter.astro';
         </div>
       </section>
 
+      <section class="mt-20 border-t rule pt-14">
+        <p class="font-mono text-xs uppercase tracking-[.18em] text-gold">How events were bounded</p>
+        <h2 class="mt-3 font-display text-2xl font-semibold">Boundaries, stated plainly.</h2>
+        <p class="mt-4 max-w-3xl text-sm leading-relaxed text-chalk/75">
+          A parking event starts at the first committed deviation from established aisle travel: a sustained turn
+          toward the stall, or the first sustained deceleration from cruise speed, within the 8 m maneuver envelope
+          around the stall. It ends at the confirmed parked state, defined as speed below 0.05 m/s inside the stall
+          for at least two seconds, anchored 1.2 seconds into that final stationary run. An unparking event starts at
+          the first sustained movement above 0.25 m/s and ends when the vehicle reaches established aisle travel
+          (above 0.75 m/s, outside the stall, aligned with the aisle).
+        </p>
+        <p class="mt-4 max-w-3xl text-sm leading-relaxed text-chalk/75">
+          Because the parking start is defined at the first committed deviation from aisle travel, the reverse-entry
+          mean of 36.8 seconds includes the positioning that precedes the reverse: pulling past the stall, stopping,
+          and any correction before backing in. The window does not begin at first rearward motion. The same
+          definitions were then stressed in the direction least favorable to nose-in, and nose-in still finished
+          4.2 seconds faster.
+        </p>
+      </section>
+
       <details class="mt-12 rounded-sm border rule bg-emerald p-6">
-        <summary class="cursor-pointer font-semibold text-chalk">Technical validation note</summary>
+        <summary class="cursor-pointer font-semibold text-chalk">Full validation notes</summary>
         <div class="mt-5 max-w-3xl space-y-3 text-sm leading-relaxed text-chalk/65">
           <p>
             We set a 95% broad event-precision target and observed <strong class="text-chalk">92.2%</strong>. Recall was

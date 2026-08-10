@@ -1,0 +1,73 @@
+---
+interface Props {
+  text: string;
+  label?: string;
+}
+
+const { text, label = 'Share' } = Astro.props;
+const pageUrl = Astro.url.href.split('?')[0];
+---
+
+<button
+  type="button"
+  class="share-btn no-print"
+  data-share-text={text}
+  data-share-url={pageUrl}
+  aria-label={label + ' this page'}
+>
+  {label}
+</button>
+
+<script>
+  document.querySelectorAll('[data-share-text]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const text = button.getAttribute('data-share-text') || '';
+      const url = button.getAttribute('data-share-url') || window.location.href;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: document.title, text, url });
+          return;
+        } catch (error) {
+          if (error && error.name === 'AbortError') return;
+        }
+      }
+
+      try {
+        await navigator.clipboard.writeText(text + ' ' + url);
+        const original = button.textContent;
+        button.textContent = 'Copied';
+        setTimeout(() => {
+          button.textContent = original;
+        }, 2000);
+      } catch (error) {
+        // Clipboard unavailable; do nothing rather than throw.
+      }
+    });
+  });
+</script>
+
+<style>
+  .share-btn {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid rgba(242, 240, 234, 0.25);
+    background: transparent;
+    color: #F2F0EA;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    padding: 0 1rem;
+  }
+
+  .share-btn:hover {
+    border-color: #E8B62B;
+    color: #E8B62B;
+  }
+</style>

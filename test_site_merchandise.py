@@ -113,9 +113,10 @@ def test_homepage_introduces_the_current_first_edition_collection():
 
     assert "Spread the word." in page
     assert (
-        "Purchase merchandise online and show your friends, neighbors and coparkers "
+        "Purchase merchandise online and show your friends, neighbors and fellow drivers "
         "why you face facts. Face forward."
     ) in page
+    assert "coparkers" not in page
     assert "Wear the position lightly." not in page
     assert "The Double-F mark on a black T-shirt, bumper sticker, and glossy mug." not in page
     assert "One bumper sticker. One wearable. One sign for the lot." not in page

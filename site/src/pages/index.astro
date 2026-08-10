@@ -3,28 +3,6 @@ import Layout from '../layouts/Layout.astro';
 import NavBar from '../components/NavBar.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import AnimatedHero from '../components/AnimatedHero.astro';
-import TopViewCar from '../components/TopViewCar.astro';
-
-const steps = [
-  {
-    number: '01',
-    name: 'Approach',
-    body: 'See the stall. Signal early. Give the aisle a clear idea of what happens next.',
-    state: 'empty',
-  },
-  {
-    number: '02',
-    name: 'Commit',
-    body: 'Turn in once. Make the simple maneuver look as simple as it is.',
-    state: 'turning',
-  },
-  {
-    number: '03',
-    name: 'Arrive',
-    body: 'Front bumper to the line. Engine off. You came here to be here.',
-    state: 'parked',
-  },
-];
 
 const teeUrl = 'https://face-forward-shop.fourthwall.com/products/face-forward-t-shirt';
 const stickerUrl = 'https://face-forward-shop.fourthwall.com/products/face-forward-bumper-sticker';
@@ -75,7 +53,7 @@ const mugUrl = 'https://face-forward-shop.fourthwall.com/products/face-forward-b
             A parking lot is a shared public space disguised as an errand. Other drivers are watching your brake lights, turn signals, and hesitation to decipher your intent. Parking face forward is a small courtesy.
           </p>
           <p>
-            Driving directly into the stall when the setting allows it makes your arrival legible, predictable, and quick. Park up. Get out. Enjoy the destination.
+            Driving directly into the stall when the setting allows it makes your arrival legible, predictable, and quick.
           </p>
         </div>
         <a href="/manifesto/" class="mt-10 inline-flex min-h-11 items-center text-xs font-bold uppercase tracking-[.14em] text-gold hover:text-chalk">
@@ -84,21 +62,44 @@ const mugUrl = 'https://face-forward-shop.fourthwall.com/products/face-forward-b
       </div>
     </section>
 
-    <section class="border-y rule bg-night text-chalk">
+    <section id="arithmetic" class="border-y rule bg-night text-chalk" aria-labelledby="arithmetic-heading">
       <div class="mx-auto max-w-[1440px] px-5 py-20 lg:px-12 lg:py-28">
-        <p class="eyebrow text-chalk/45">The three-point practice</p>
-        <h2 class="mt-6 text-4xl leading-none sm:text-5xl lg:text-6xl">Clear intent. Courteous action.</h2>
-        <div class="mt-14 grid gap-12 md:grid-cols-3 md:gap-0">
-          {steps.map((step, index) => (
-            <article class:list={['relative border-t-2 border-gold pt-7 md:px-8', index === 0 && 'md:pl-0', index > 0 && 'md:border-l md:border-l-chalk/10']}>
-              <div class="parking-study" aria-hidden="true">
-                <span class="stall"></span>
-                {step.state !== 'empty' && <TopViewCar class={`study-car text-gold ${step.state}`} />}
+        <p class="eyebrow text-chalk/45">The arithmetic</p>
+        <h2 id="arithmetic-heading" class="mt-6 text-4xl leading-none sm:text-5xl lg:text-6xl">It adds up over a lifetime.</h2>
+
+        <div class="mt-14 grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+          <div class="flex flex-col gap-10">
+            <div>
+              <div class="flex items-baseline justify-between gap-4">
+                <label for="calc-parks" class="text-xs font-bold uppercase tracking-[.14em] text-chalk/70">Parking events per day</label>
+                <output id="calc-parks-out" for="calc-parks" class="metric font-display text-2xl font-black text-gold">4</output>
               </div>
-              <h3 class="mt-6 text-sm font-black uppercase tracking-[.1em] text-gold">{step.number} · {step.name}</h3>
-              <p class="mt-3 max-w-sm text-sm leading-6 text-chalk/68">{step.body}</p>
-            </article>
-          ))}
+              <input id="calc-parks" class="calc-range mt-4 w-full" type="range" min="1" max="10" step="1" value="4" />
+            </div>
+            <div>
+              <div class="flex items-baseline justify-between gap-4">
+                <label for="calc-years" class="text-xs font-bold uppercase tracking-[.14em] text-chalk/70">Years of driving remaining</label>
+                <output id="calc-years-out" for="calc-years" class="metric font-display text-2xl font-black text-gold">50</output>
+              </div>
+              <input id="calc-years" class="calc-range mt-4 w-full" type="range" min="1" max="80" step="1" value="50" />
+            </div>
+            <p class="text-xs leading-6 text-chalk/50">Based on observed averages in one dataset. <a href="/research/" class="text-gold underline underline-offset-4 hover:text-chalk">See the evidence.</a></p>
+          </div>
+
+          <div class="flex flex-col justify-between border-t-2 border-gold pt-7 lg:border-l-2 lg:border-t-0 lg:pl-12 lg:pt-0">
+            <div class="min-h-[10rem]">
+              <p id="calc-result" class="text-lg leading-8 text-chalk/80" aria-live="polite">
+                At <strong>4 parks a day</strong>, the observed difference adds up to <strong class="text-gold">203 hours, about 8.4 days,</strong> over a driving lifetime.
+              </p>
+              <button id="calc-share" type="button" class="mt-6 inline-flex min-h-11 items-center border border-chalk/25 px-4 text-xs font-bold uppercase tracking-[.14em] text-chalk hover:border-gold hover:text-gold">
+                Share the arithmetic
+              </button>
+            </div>
+            <p class="mt-10 max-w-xl text-sm leading-7 text-chalk/55">
+              Try the simpler arrival. Notice what changes. Keep your exceptions and your sense of humor.
+              <a href="/manifesto/" class="mt-2 inline-flex min-h-11 items-center text-xs font-bold uppercase tracking-[.14em] text-gold hover:text-chalk">Take the position <span class="ml-3" aria-hidden="true">→</span></a>
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -109,7 +110,7 @@ const mugUrl = 'https://face-forward-shop.fourthwall.com/products/face-forward-b
           <p class="eyebrow text-asphalt/50">Face Forward · First Edition</p>
           <h2 class="mt-6 max-w-xl text-4xl leading-[.98] sm:text-5xl lg:text-6xl">Spread the word.</h2>
           <p class="mt-6 max-w-lg leading-7 text-asphalt/68">
-            Purchase merchandise online and show your friends, neighbors and coparkers why you face facts. Face forward.
+            Purchase merchandise online and show your friends, neighbors and fellow drivers why you face facts. Face forward.
           </p>
           <a href="/store/" class="mt-8 inline-flex min-h-11 items-center text-xs font-bold uppercase tracking-[.14em] text-asphalt hover:text-gold">
             Shop the First Edition <span class="ml-3" aria-hidden="true">→</span>
@@ -153,47 +154,82 @@ const mugUrl = 'https://face-forward-shop.fourthwall.com/products/face-forward-b
         </div>
       </div>
     </section>
-
-    <section class="bg-gold text-asphalt">
-      <div class="mx-auto flex max-w-[1440px] flex-col justify-between gap-10 px-5 py-16 md:flex-row md:items-end lg:px-12 lg:py-20">
-        <div>
-          <p class="eyebrow text-asphalt/55">The invitation</p>
-          <h2 class="mt-5 text-4xl leading-none sm:text-5xl lg:text-6xl">Forward, together.</h2>
-          <p class="mt-4 max-w-xl text-base leading-7 text-asphalt/68">Try the simpler arrival. Notice what changes. Keep your exceptions and your sense of humor.</p>
-        </div>
-        <a href="/manifesto/" class="inline-flex min-h-12 flex-none items-center justify-center bg-asphalt px-7 text-xs font-bold uppercase tracking-[.14em] text-chalk hover:bg-chalk hover:text-asphalt">Take the position</a>
-      </div>
-    </section>
   </main>
   <SiteFooter />
 </Layout>
 
+<script>
+  (function () {
+    const SECONDS_PER_EVENT = 10.0;
+    const DAYS_PER_YEAR = 365;
+
+    const parks = document.getElementById('calc-parks');
+    const years = document.getElementById('calc-years');
+    const parksOut = document.getElementById('calc-parks-out');
+    const yearsOut = document.getElementById('calc-years-out');
+    const result = document.getElementById('calc-result');
+    const share = document.getElementById('calc-share');
+
+    if (!parks || !years || !parksOut || !yearsOut || !result || !share) return;
+
+    function formatDays(days) {
+      if (days < 1) return days.toFixed(2);
+      if (days < 10) return days.toFixed(1);
+      return String(Math.round(days));
+    }
+
+    function update() {
+      const p = Number(parks.value);
+      const y = Number(years.value);
+      const seconds = SECONDS_PER_EVENT * p * DAYS_PER_YEAR * y;
+      const hours = Math.round(seconds / 3600);
+      const days = seconds / 86400;
+
+      parksOut.value = String(p);
+      yearsOut.value = String(y);
+      const hourLabel = hours === 1 ? '1 hour' : hours + ' hours';
+      const dayLabel = days < 1 ? 'less than a day' : 'about ' + formatDays(days) + ' days';
+      result.innerHTML =
+        'At <strong>' + p + ' ' + (p === 1 ? 'park' : 'parks') + ' a day</strong>, the observed difference adds up to ' +
+        '<strong class="text-gold">' + hourLabel + ', ' + dayLabel + ',</strong> over a driving lifetime.';
+    }
+
+    function shareNow() {
+      const p = Number(parks.value);
+      const y = Number(years.value);
+      const seconds = SECONDS_PER_EVENT * p * DAYS_PER_YEAR * y;
+      const days = seconds / 86400;
+      const dayPhrase = days < 1 ? 'less than a day' : formatDays(days) + ' days';
+      const text =
+        "I'd spend " + dayPhrase + ' of my life reversing into parking spaces. Face facts. Face forward. parkfaceforward.org';
+
+      if (navigator.share) {
+        navigator.share({ text }).catch(function () {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard
+          .writeText(text)
+          .then(function () {
+            share.textContent = 'Copied';
+            setTimeout(function () {
+              share.textContent = 'Share the arithmetic';
+            }, 2000);
+          })
+          .catch(function () {});
+      }
+    }
+
+    parks.addEventListener('input', update);
+    years.addEventListener('input', update);
+    share.addEventListener('click', shareNow);
+    update();
+  })();
+</script>
+
 <style>
-  .parking-study {
-    position: relative;
-    height: 84px;
+  .calc-range {
+    accent-color: #E8B62B;
+    cursor: pointer;
   }
-
-  .stall {
-    position: absolute;
-    left: 0;
-    top: 20px;
-    width: 132px;
-    height: 48px;
-    border: 2px dashed rgba(242, 240, 234, 0.3);
-  }
-
-  :global(.study-car) {
-    position: absolute;
-    left: 48px;
-    top: 28px;
-    width: 104px;
-    height: 32px;
-  }
-
-  :global(.study-car.turning) { transform: rotate(-11deg); }
-  :global(.study-car.parked) { left: 13px; }
-
 
   .home-merch-grid {
     display: grid;

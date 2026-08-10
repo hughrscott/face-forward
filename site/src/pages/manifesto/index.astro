@@ -2,8 +2,14 @@
 import Layout from '../../layouts/Layout.astro';
 import NavBar from '../../components/NavBar.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
+import ShareButton from '../../components/ShareButton.astro';
+import FFMark from '../../components/FFMark.astro';
 ---
-<Layout title="Manifesto" description="The case for forward-entry parking as the better everyday default.">
+<Layout
+  title="Manifesto"
+  description="The case for forward-entry parking as the better everyday default. Face facts. Face forward."
+  image="/assets/research/dlp-headline-card.png"
+>
   <NavBar />
   <main id="main">
     <article class="mx-auto max-w-3xl px-5 py-16 lg:px-8 lg:py-24">
@@ -13,6 +19,10 @@ import SiteFooter from '../../components/SiteFooter.astro';
           <h1 class="mt-2 font-display text-4xl font-semibold sm:text-5xl">The Face Forward<br />Manifesto</h1>
         </div>
         <div class="flex gap-3">
+          <ShareButton
+            text="Parking face forward is the better everyday default. Face facts. Face forward. parkfaceforward.org"
+            label="Share"
+          />
           <button
             onclick="window.print()"
             class="rounded-sm bg-gold px-4 py-2 text-xs font-semibold uppercase tracking-[.1em] text-forest transition-brand duration-200 hover:brightness-110"
@@ -21,6 +31,11 @@ import SiteFooter from '../../components/SiteFooter.astro';
           </button>
         </div>
       </header>
+
+      <div class="print-masthead" aria-hidden="true">
+        <FFMark class="text-xl text-black" />
+        <span class="font-display text-sm font-black tracking-[.06em]">FACE FORWARD</span>
+      </div>
 
       <div class="manifesto prose-manifesto">
         <p class="lead">Every day, millions of us park our cars without giving much thought to how we do it.</p>
@@ -117,39 +132,20 @@ import SiteFooter from '../../components/SiteFooter.astro';
           aisle. It is a small courtesy to the people waiting behind you.
         </p>
 
+        <h3>3. The case for the other side</h3>
         <p>
-          There can also be a practical benefit once everyone has parked. When two neighboring vehicles face the same
-          direction, their driver doors generally open into opposite gaps. When neighboring vehicles face opposite
-          directions, both driver doors can open into the same gap.
+          Reverse-in parking has a genuine safety rationale. Leaving forward gives the driver a clear view of
+          pedestrians and cross-traffic, which is why many industrial fleet policies require it. In a busy lot, with
+          children about, or in a large vehicle, reverse-in may be the right call. Face Forward&rsquo;s claim concerns
+          the ordinary case: a conventional space, reasonable conditions, and a driver who can see what they are
+          doing. When the setting is not ordinary, park the way that is safest for everyone.
         </p>
 
-        <p>
-          This will not matter in every vehicle or parking layout, but in common side-by-side spaces, matching
-          orientation can reduce the chance of two drivers competing for the same narrow opening.
-        </p>
-
-        <h3>3. Familiar spaces and modern vehicles</h3>
+        <h3>4. Familiar spaces</h3>
         <p>
           Much of our parking infrastructure already accommodates forward entry naturally. Angled spaces explicitly
           guide drivers into the space from the front, while many conventional perpendicular spaces make forward
           entry the most direct approach.
-        </p>
-
-        <p>
-          Modern vehicles are also better equipped for reversing than they once were. Since May 1, 2018,{' '}
-          <a href="https://www.transportation.gov/briefing-room/nhtsa-announces-final-rule-requiring-rear-visibility-technology" target="_blank" rel="noreferrer">federal standards</a>{' '}
-          have required rear-visibility technology on newly manufactured light vehicles.
-        </p>
-
-        <p>
-          Backup cameras do not replace mirrors, careful observation, or awareness of pedestrians. They do, however,
-          make reversing into an open aisle more visible than it was for earlier generations of drivers.
-        </p>
-
-        <p>
-          This does not prove that every vehicle or parking space was designed exclusively for face-forward parking.
-          It simply means that the practical case for backing into a confined space in order to avoid reversing later
-          is less decisive than it once was.
         </p>
 
         <h2>Where it does not apply</h2>
@@ -179,6 +175,10 @@ import SiteFooter from '../../components/SiteFooter.astro';
 </Layout>
 
 <style>
+  .print-masthead {
+    display: none;
+  }
+
   .prose-manifesto :global(p) {
     margin-top: 1.5rem;
     line-height: 1.8;
@@ -214,5 +214,51 @@ import SiteFooter from '../../components/SiteFooter.astro';
   }
   .prose-manifesto :global(a:hover) {
     color: var(--color-chalk);
+  }
+
+  @media print {
+    @page {
+      size: A4;
+      margin: 10mm;
+    }
+
+    .print-masthead {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 0.6rem;
+    }
+
+    article {
+      max-width: none !important;
+      padding: 0 !important;
+    }
+
+    .prose-manifesto :global(p) {
+      margin-top: 0.28rem;
+      line-height: 1.24;
+      color: #111;
+      font-size: 8.1pt;
+    }
+    .prose-manifesto :global(.lead) {
+      font-size: 9.2pt;
+    }
+    .prose-manifesto :global(h2) {
+      margin-top: 0.5rem;
+      font-size: 10.5pt;
+    }
+    .prose-manifesto :global(h3) {
+      margin-top: 0.42rem;
+      font-size: 8.9pt;
+    }
+    .prose-manifesto :global(.pullquote) {
+      margin: 0.4rem 0;
+      border-left-color: #111;
+      padding-left: 0.7rem;
+      font-size: 9.2pt;
+    }
+    .prose-manifesto :global(a) {
+      color: #111;
+    }
   }
 </style>
