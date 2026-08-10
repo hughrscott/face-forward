@@ -150,19 +150,18 @@ import ShareButton from '../../components/ShareButton.astro';
         <p class="font-mono text-xs uppercase tracking-[.18em] text-gold">How events were bounded</p>
         <h2 class="mt-3 font-display text-2xl font-semibold">Boundaries, stated plainly.</h2>
         <p class="mt-4 max-w-3xl text-sm leading-relaxed text-chalk/75">
-          A parking event starts at the first committed deviation from established aisle travel: a sustained turn
-          toward the stall, or the first sustained deceleration from cruise speed, within the 8 m maneuver envelope
-          around the stall. It ends at the confirmed parked state, defined as speed below 0.05 m/s inside the stall
-          for at least two seconds, anchored 1.2 seconds into that final stationary run. An unparking event starts at
-          the first sustained movement above 0.25 m/s and ends when the vehicle reaches established aisle travel
-          (above 0.75 m/s, outside the stall, aligned with the aisle).
+          A parking event starts at the first committed deviation from aisle travel: a sustained turn toward the
+          stall, or the first sustained deceleration from cruise speed, within the 8 m envelope around the stall. It
+          ends at the confirmed parked state, speed below 0.05 m/s inside the stall for at least two seconds. An
+          unparking event starts at the first sustained movement above 0.25 m/s and ends when the vehicle rejoins
+          aisle travel above 0.75 m/s.
         </p>
         <p class="mt-4 max-w-3xl text-sm leading-relaxed text-chalk/75">
-          Because the parking start is defined at the first committed deviation from aisle travel, the reverse-entry
-          mean of 36.8 seconds includes the positioning that precedes the reverse: pulling past the stall, stopping,
-          and any correction before backing in. The window does not begin at first rearward motion. The same
-          definitions were then stressed in the direction least favorable to nose-in, and nose-in still finished
-          4.2 seconds faster.
+          For reverse entry, the measured window includes the positioning that precedes the reverse: pulling past
+          the stall, stopping, and any correction before backing in. Applying identical boundary rules to both entry
+          styles guarantees parity; the nose-in advantage survives even intentional boundary stress-testing. Shifting
+          every event boundary by the observed median errors, all in the direction least favorable to nose-in, still
+          leaves a 4.2-second advantage.
         </p>
       </section>
 

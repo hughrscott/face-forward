@@ -106,6 +106,9 @@ def test_evidence_page_boundaries_and_validation_details():
     assert "Boundaries, stated plainly" in research
     assert "first committed deviation from aisle travel" in research
     assert "0.05 m/s" in research
+    assert "survives even intentional boundary stress-testing" in research
+    assert "leaves a 4.2-second advantage" in research
+    assert "frozen sensitivity set" not in research
     assert "Full validation notes" in research
     assert "92.2%" in research
     assert "Dragon Lake lot" in research
